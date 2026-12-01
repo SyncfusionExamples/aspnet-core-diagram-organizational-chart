@@ -1,0 +1,282 @@
+/* Post-Sales organization chart – page shell */
+
+:root {
+  --org-canvas: #f4f6f9;
+  --org-surface: #ffffff;
+  --org-ink: #1f2a37;
+  --org-muted: #5b6676;
+  --org-subtle: #8592a1;
+  --org-border: #dce3ea;
+  --org-brand: #0f5fa8;
+  --org-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  font-size: 15px;
+}
+
+@media (min-width: 1200px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--org-canvas);
+  color: var(--org-ink);
+  font-family: var(--org-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--org-brand);
+  outline-offset: 2px;
+}
+
+/* The chart page uses the full viewport width and height. */
+.org-chart-page {
+  position: relative;
+  left: 50%;
+  width: calc(100vw - 2.5rem);
+  max-width: 1920px;
+  height: calc(100dvh - 1rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transform: translateX(-50%);
+  padding: 0.75rem 0;
+}
+
+/* ---------- chart panel ---------- */
+
+.org-chart-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--org-border);
+  border-radius: 12px;
+  background: var(--org-surface);
+  box-shadow: 0 1px 2px rgba(16, 34, 54, 0.05), 0 6px 20px rgba(16, 34, 54, 0.05);
+}
+
+.org-chart-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  border-bottom: 1px solid var(--org-border);
+}
+
+.org-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-tag {
+  display: inline-block;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.org-tag--hire { color: #8a5a00; background: #fff6db; border-color: #f6dc94; }
+.org-tag--resigned { color: #b42318; background: #fee4e2; border-color: #fbcac5; }
+.org-tag--hold { color: #475467; background: #eef1f4; border-color: #d5dbe1; }
+.org-tag--ending { color: #9a3412; background: #fff1e6; border-color: #fed7b5; }
+.org-tag--confirm { color: #1d4ed8; background: #e8efff; border-color: #c7d7fe; }
+
+.org-chart-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.org-chart-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--org-ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.org-chart-toolbar button:hover {
+  background: #eef2f6;
+}
+
+.org-chart-toolbar button:active {
+  background: #e2e8ee;
+}
+
+.org-chart-toolbar svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.org-chart-text-button {
+  border-color: var(--org-border) !important;
+  padding: 0 0.75rem !important;
+}
+
+.org-chart-zoom {
+  min-width: 3.2rem;
+  color: var(--org-muted);
+  font-size: 0.82rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.org-chart-toolbar-sep {
+  width: 1px;
+  height: 1.4rem;
+  margin: 0 0.35rem;
+  background: var(--org-border);
+}
+
+.org-chart-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: var(--org-canvas);
+  background-image: radial-gradient(#d9e0e7 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+#diagram {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+#diagram .e-diagram,
+#diagram svg {
+  background: transparent !important;
+}
+
+.org-chart-error {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+  max-width: min(30rem, calc(100% - 2rem));
+  padding: 0.75rem 1rem;
+  border: 1px solid #e4a5a5;
+  border-radius: 0.5rem;
+  background: #fff3f2;
+  color: #8c3333;
+  font-size: 0.88rem;
+}
+
+/* ---------- hover card ---------- */
+
+.e-diagram-tooltip.e-tooltip-wrap,
+.e-tooltip-wrap.e-popup {
+  border: 1px solid var(--org-border);
+  border-radius: 10px;
+  background: var(--org-surface);
+  box-shadow: 0 8px 24px rgba(16, 34, 54, 0.14);
+}
+
+.e-tooltip-wrap .e-tip-content {
+  padding: 0;
+  color: var(--org-ink);
+}
+
+.e-tooltip-wrap .e-arrow-tip-outer,
+.e-tooltip-wrap .e-arrow-tip-inner {
+  display: none;
+}
+
+.org-tip {
+  max-width: 280px;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--org-font);
+}
+
+.org-tip-name {
+  margin: 0 0 0.35rem;
+  color: var(--org-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.org-tip dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+}
+
+.org-tip dt {
+  color: var(--org-muted);
+  font-weight: 400;
+}
+
+.org-tip dd {
+  margin: 0;
+  color: var(--org-ink);
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1024px) {
+  .org-chart-page {
+    width: calc(100vw - 1.5rem);
+    padding: 0.85rem 0;
+    gap: 0.75rem;
+  }
+
+}
+
+@media (max-width: 767.98px) {
+  .org-chart-legend {
+    display: none;
+  }
+
+  .org-chart-bar {
+    justify-content: flex-end;
+  }
+
+  .org-chart-text-button span {
+    display: none;
+  }
+
+  .org-chart-text-button {
+    padding: 0 0.5rem !important;
+  }
+}
+
+@media (max-height: 560px) {
+  .org-chart-page {
+    padding: 0.5rem 0;
+    gap: 0.5rem;
+  }
+}
