@@ -1,0 +1,70 @@
+@page
+@model IndexModel
+@using Syncfusion.EJ2
+@using Syncfusion.EJ2.Diagrams
+
+@{
+    ViewData["Title"] = "Post-Sales Organization";
+    var getNodeDefaults = "getNodeDefaults";
+    var getConnectorDefaults = "getConnectorDefaults";
+    var getLayoutInfo = "getLayoutInfo";
+    var setNodeTemplate = "setNodeTemplate";
+}
+
+<section class="org-chart-page">
+    <h1 class="visually-hidden">Post-Sales organization</h1>
+
+    <div class="org-chart-panel">
+        <div class="org-chart-bar">
+            <ul class="org-chart-legend" aria-label="Status tags">
+                <li><span class="org-tag org-tag--hire">To be hired</span></li>
+                <li><span class="org-tag org-tag--resigned">Resigned</span></li>
+                <li><span class="org-tag org-tag--hold">On hold</span></li>
+                <li><span class="org-tag org-tag--ending">Engagement ending</span></li>
+                <li><span class="org-tag org-tag--confirm">To be confirmed</span></li>
+            </ul>
+            <div id="org-chart-toolbar" class="org-chart-toolbar" role="toolbar" aria-label="Chart view">
+                <button type="button" data-action="zoom-out" title="Zoom out" aria-label="Zoom out">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg>
+                </button>
+                <span class="org-chart-zoom" data-zoom-level aria-live="polite">100%</span>
+                <button type="button" data-action="zoom-in" title="Zoom in" aria-label="Zoom in">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12" /></svg>
+                </button>
+                <span class="org-chart-toolbar-sep" aria-hidden="true"></span>
+                <button type="button" data-action="fit" class="org-chart-text-button">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg>
+                    <span>Fit to screen</span>
+                </button>
+                <button type="button" data-action="reset" class="org-chart-text-button">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v6M6 6l4-3 4 3M4 12h12v5H4z" /></svg>
+                    <span>Back to top</span>
+                </button>
+            </div>
+        </div>
+        <div class="org-chart-stage">
+            <ejs-diagram id="diagram"
+                         width="100%"
+                         height="100%"
+                         setNodeTemplate="@setNodeTemplate"
+                         getNodeDefaults="@getNodeDefaults"
+                         getConnectorDefaults="@getConnectorDefaults"
+                         created="diagramCreated">
+                <e-diagram-datasourcesettings id="Id"
+                                              parentId="ReportingPerson"
+                                              dataSource="new DataManager(){ Data = @Model.Data }">
+                </e-diagram-datasourcesettings>
+                <e-diagram-layout type="OrganizationalChart"
+                                  horizontalSpacing="50"
+                                  verticalSpacing="50"
+                                  enableAnimation="false"
+                                  getLayoutInfo="@getLayoutInfo">
+                </e-diagram-layout>
+                <e-diagram-snapsettings constraints="None"></e-diagram-snapsettings>
+                <e-diagram-scrollsettings scrollLimit="Infinity" minZoom="0.05" maxZoom="2"></e-diagram-scrollsettings>
+            </ejs-diagram>
+        </div>
+    </div>
+</section>
+
+<script src="~/js/org-chart.js" asp-append-version="true"></script>
